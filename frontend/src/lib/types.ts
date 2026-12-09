@@ -173,7 +173,7 @@ export interface WalletTransactionResponse {
 
 export interface WalletResponse {
   wallet_id: string;
-  policy_id: string;
+  policyholder_id: string;
   balance_paise: number;
   balance_inr_display: string;
   currency: string;

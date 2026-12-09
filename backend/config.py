@@ -45,6 +45,7 @@ class Settings(BaseSettings):
     # TBD: Replace with real auth before production.
     internal_api_key: str = "changeme-dev-only"
     supabase_jwt_secret: str = ""
+    supabase_url: str = "http://127.0.0.1:54321"
 
     # ── Demo seeding ────────────────────────────────────────────────────────
     seed_on_startup: bool = False

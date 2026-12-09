@@ -1,5 +1,6 @@
 import uuid
 from sqlalchemy import Text, Boolean, DateTime
+from datetime import datetime
 from sqlalchemy import Uuid as PgUUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -20,7 +21,7 @@ class Policyholder(Base, TimestampMixin):
     phone_number: Mapped[str | None] = mapped_column(Text, nullable=True)
     phone_verified: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
 
-    updated_at: Mapped[None] = mapped_column(DateTime(timezone=True), nullable=True)
+    updated_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
     # Relationships
     policies: Mapped[list["Policy"]] = relationship("Policy", back_populates="policyholder")

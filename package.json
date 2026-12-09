@@ -9,16 +9,16 @@
   "scripts": {},
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/HackIndiaXYZ/techsurge-2k26-syntrax.git"
+    "url": "git+https://github.com/sanjuskb/terraflux.git"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "bugs": {
-    "url": "https://github.com/HackIndiaXYZ/techsurge-2k26-syntrax/issues"
+    "url": "https://github.com/sanjuskb/terraflux/issues"
   },
-  "homepage": "https://github.com/HackIndiaXYZ/techsurge-2k26-syntrax#readme",
+  "homepage": "https://github.com/sanjuskb/terraflux#readme",
   "devDependencies": {
     "@playwright/test": "^1.63.0",
     "@types/node": "^26.6.1"

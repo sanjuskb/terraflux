@@ -26,17 +26,20 @@ async def get_my_identity(
     )
     
     policies = ph.policies if ph else []
+    wallet_id = str(ph.wallet.id) if ph and ph.wallet else None
     
     return {
         "policyholder_id": str(ph.id) if ph else str(policyholder.id),
         "display_name": ph.display_name if ph else policyholder.display_name,
         "phone_number": ph.phone_number if ph else policyholder.phone_number,
         "phone_verified": ph.phone_verified if ph else policyholder.phone_verified,
-        "wallet_id": str(ph.wallet.id) if ph and ph.wallet else None,
+        "wallet_id": wallet_id,
         "policies": [
             {
-                "policy_id": str(p.id)
+                "policy_id": str(p.id),
+                "wallet_id": wallet_id,  # Include in policies for frontend compatibility
             }
             for p in policies
         ]
     }
+

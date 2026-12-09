@@ -107,8 +107,9 @@ export const api = {
   },
 
   // ── Wallet ──────────────────────────────────────────────────────────────
-  async getWallet(walletId: string): Promise<WalletResponse> {
-    return apiFetch<WalletResponse>(`/wallets/${encodeURIComponent(walletId)}`, {
+  async getWallet(_walletId?: string): Promise<WalletResponse> {
+    // Uses the authenticated /wallets/me endpoint — ownership derived from JWT
+    return apiFetch<WalletResponse>('/wallets/me', {
       cache: 'no-store',
     });
   },
@@ -152,6 +153,44 @@ export const api = {
     return apiFetch<AcknowledgeResponse>(
       `/notifications/${encodeURIComponent(notificationId)}/acknowledge`,
       { method: 'POST' }
+    );
+  },
+
+  // ── Policy Creation ─────────────────────────────────────────────────────
+  async createPolicy(data: {
+    name: string;
+    region_id: string;
+    start_at: string;
+    end_at: string;
+    premium_amount_paise: number;
+    coverage_amount_paise: number;
+    currency?: string;
+  }): Promise<PolicyResponse> {
+    return apiFetch<PolicyResponse>('/policies', {
+      method: 'POST',
+      body: JSON.stringify(data),
+    });
+  },
+
+  // ── AI Assistance ───────────────────────────────────────────────────────
+  async getAiExplanation(policyId: string, eventType?: string): Promise<Record<string, unknown>> {
+    const params = eventType ? `?event_type=${encodeURIComponent(eventType)}` : '';
+    return apiFetch<Record<string, unknown>>(
+      `/ai/explain/${encodeURIComponent(policyId)}${params}`,
+      { cache: 'no-store' }
+    );
+  },
+
+  // ── Voice ───────────────────────────────────────────────────────────────
+  async getVoiceJobs(): Promise<Record<string, unknown>[]> {
+    return apiFetch<Record<string, unknown>[]>('/voice/jobs', { cache: 'no-store' });
+  },
+
+  // ── Evidence/Audit (all policies) ───────────────────────────────────────
+  async getAllAuditEvents(policyId: string, limit: number = 100): Promise<AuditListResponse> {
+    return apiFetch<AuditListResponse>(
+      `/policies/${encodeURIComponent(policyId)}/audit?limit=${limit}`,
+      { cache: 'no-store' }
     );
   },
 };

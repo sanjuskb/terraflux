@@ -97,10 +97,10 @@ CREATE TYPE public.trigger_operator AS ENUM (
 -- 2.1 policyholders
 CREATE TABLE public.policyholders (
     id          uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-    display_name text NOT NULL,
+    display_name text,
     created_at  timestamptz NOT NULL DEFAULT now(),
     updated_at  timestamptz NOT NULL DEFAULT now(),
-    CONSTRAINT uq_policyholders_display_name UNIQUE (display_name)
+    CONSTRAINT uq_policyholders_auth_user UNIQUE (auth_user_id)
 );
 
 COMMENT ON TABLE public.policyholders IS 'Synthetic/demo policyholders. No real PII.';

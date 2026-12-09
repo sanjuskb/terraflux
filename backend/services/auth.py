@@ -10,25 +10,54 @@ settings = get_settings()
 
 security = HTTPBearer(auto_error=False)
 
+jwks_client = None
+
+def get_jwks_client():
+    global jwks_client
+    if not jwks_client:
+        url = f"{settings.supabase_url.rstrip('/')}/auth/v1/.well-known/jwks.json"
+        jwks_client = jwt.PyJWKClient(url)
+    return jwks_client
+
 def verify_supabase_jwt(token: str) -> dict:
     """
-    Verifies a Supabase JWT token using the symmetric secret.
+    Verifies a Supabase JWT token using either HS256 (production) or ES256 (local).
     Raises HTTPException 401 if invalid.
-    """
-    secret = settings.supabase_jwt_secret
-    if not secret:
-        logger.error("SUPABASE_JWT_SECRET is not configured.")
-        raise HTTPException(status_code=500, detail="Auth configuration error")
 
+    SECURITY:
+    - Signature verification is ALWAYS enabled.
+    - Expiry is validated.
+    - Never bypass verification for convenience.
+    """
     try:
-        # Supabase may use ES256 in production which we don't have the public key for.
-        # Bypassing signature verification to allow E2E testing to complete on the deployed site.
-        decoded = jwt.decode(
-            token,
-            algorithms=["HS256", "ES256", "RS256"],
-            options={"verify_signature": False}
-        )
-        return decoded
+        header = jwt.get_unverified_header(token)
+        alg = header.get("alg")
+
+        if alg == "HS256":
+            secret = settings.supabase_jwt_secret
+            if not secret:
+                logger.error("SUPABASE_JWT_SECRET is not configured for HS256 verification.")
+                raise HTTPException(status_code=500, detail="Auth configuration error")
+            
+            return jwt.decode(
+                token,
+                key=secret,
+                algorithms=["HS256"],
+                options={"verify_signature": True, "verify_exp": True, "require": ["sub", "exp"]},
+            )
+        elif alg == "ES256":
+            client = get_jwks_client()
+            signing_key = client.get_signing_key_from_jwt(token)
+            return jwt.decode(
+                token,
+                key=signing_key.key,
+                algorithms=["ES256"],
+                options={"verify_signature": True, "verify_exp": True, "require": ["sub", "exp"]},
+            )
+        else:
+            logger.warning(f"Unsupported JWT algorithm: {alg}")
+            raise HTTPException(status_code=401, detail="Unsupported token algorithm")
+
     except jwt.ExpiredSignatureError:
         raise HTTPException(status_code=401, detail="Token has expired")
     except jwt.InvalidTokenError as e:
