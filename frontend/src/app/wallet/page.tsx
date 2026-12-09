@@ -141,7 +141,7 @@ export default function WalletPage() {
           <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', fontSize: '12px' }}>
             {[
               ['Wallet ID', wallet ? `${wallet.wallet_id.substring(0, 12)}...` : 'No wallet created yet'],
-              ['Policy ID', wallet ? `${wallet.policy_id.substring(0, 12)}...` : 'No policy found'],
+              ['Policyholder ID', wallet ? `${wallet.policyholder_id.substring(0, 12)}...` : 'No policyholder found'],
               ['Currency', `${wallet?.currency || 'INR'} (Simulated)`],
               ['Balance (paise)', wallet?.balance_paise?.toLocaleString() || '0'],
               ['Transactions', String(txCount)],
@@ -149,7 +149,7 @@ export default function WalletPage() {
             ].map(([k, v]) => (
               <div key={k} style={{ display: 'flex', justifyContent: 'space-between', paddingBottom: '6px', borderBottom: '1px solid var(--color-tf-border)' }}>
                 <span style={{ color: 'var(--color-tf-text-dim)' }}>{k}</span>
-                <span style={{ color: '#fff', fontWeight: 500, fontFamily: k === 'Wallet ID' || k === 'Policy ID' ? 'monospace' : 'inherit', fontSize: '11px' }}>{v}</span>
+                <span style={{ color: '#fff', fontWeight: 500, fontFamily: k === 'Wallet ID' || k === 'Policyholder ID' ? 'monospace' : 'inherit', fontSize: '11px' }}>{v}</span>
               </div>
             ))}
           </div>

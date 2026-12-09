@@ -2,7 +2,7 @@
 
 ## 1. Project Information
 - **Product:** TerraFlux
-- **Repository:** `https://github.com/HackIndiaXYZ/techsurge-2k26-syntrax`
+- **Repository:** `https://github.com/sanjuskb/terraflux`
 - **Frontend Domain:** `https://terrafluxapp.xyz`
 - **Backend Domain:** `https://api.terrafluxapp.xyz`
 
